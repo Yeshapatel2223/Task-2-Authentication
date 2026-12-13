@@ -1,19 +1,18 @@
 # Task 2 – User Authentication System
 
-A full-stack User Authentication System built using the MERN stack. This project provides secure user registration, login, password hashing, JWT authentication, and protected dashboard access.
+A full-stack User Authentication System built using the MERN stack. This project provides secure user registration, login, JWT-based authentication, and protected dashboard access.
 
 ## Features
 
 - User Registration
 - User Login
-- Password Hashing using bcryptjs
-- JWT Token Authentication
-- Authentication Middleware
-- Protected `/me` API
-- React Protected Routes
+- Password Hashing using bcrypt
+- JWT (JSON Web Token) Authentication
+- Protected Routes
 - User Dashboard
 - Logout Functionality
 - MongoDB Database Integration
+- Responsive User Interface
 
 ## Tech Stack
 
@@ -22,14 +21,13 @@ A full-stack User Authentication System built using the MERN stack. This project
 - Vite
 - React Router DOM
 - CSS
-- JavaScript
 
 **Backend**
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
-- bcryptjs
+- bcrypt
 - JSON Web Token (JWT)
 - dotenv
 - CORS
@@ -38,19 +36,17 @@ A full-stack User Authentication System built using the MERN stack. This project
 
 ```text
 Task-2-Authentication/
-│
 ├── client/
 │   └── src/
 │       ├── components/
 │       │   └── ProtectedRoute.jsx
 │       ├── pages/
-│       │   ├── Register.jsx
+│       │   ├── Dashboard.jsx
 │       │   ├── Login.jsx
-│       │   └── Dashboard.jsx
+│       │   └── Register.jsx
 │       ├── App.jsx
 │       ├── index.css
 │       └── main.jsx
-│
 ├── server/
 │   ├── middleware/
 │   │   └── authMiddleware.js
@@ -60,13 +56,16 @@ Task-2-Authentication/
 │   │   └── authRoutes.js
 │   ├── server.js
 │   └── package.json
-│
+├── screenshots/
+│   ├── dashboard.png
+│   ├── login.png
+│   └── register.png
 └── .gitignore
 ```
 
 ## Installation and Setup
 
-### 1. Clone Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Yeshapatel2223/Task-2-Authentication.git
@@ -88,15 +87,11 @@ MONGO_URI=mongodb://127.0.0.1:27017/task2_auth
 JWT_SECRET=your_long_random_secret_key
 ```
 
-Start backend:
+Start the backend:
 
 ```bash
 npm run dev
 ```
-
-Backend runs at:
-
-`http://localhost:5000`
 
 ### 3. Frontend Setup
 
@@ -108,51 +103,46 @@ npm install
 npm run dev
 ```
 
-Frontend runs at:
-
-`http://localhost:5173`
+Open the local URL shown by Vite in your browser.
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/auth/register` | Register new user |
+| POST | `/api/auth/register` | Register a new user |
 | POST | `/api/auth/login` | Login user |
-| GET | `/api/auth/me` | Get logged-in user |
+| GET | `/api/auth/me` | Get authenticated user details |
 
-The `/me` endpoint requires a valid JWT token in the Authorization header:
+## Application Screenshots
 
-```text
-Authorization: Bearer YOUR_JWT_TOKEN
-```
+### Register Page
 
-## Security
+![Register Page](screenshots/register.png)
 
-- Passwords are hashed using bcryptjs.
+### Login Page
+
+![Login Page](screenshots/login.png)
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+## Security Features
+
+- Passwords are hashed before storing in MongoDB.
 - JWT tokens are used for authentication.
-- Protected routes prevent unauthorized dashboard access.
-- Environment variables are stored in `.env`.
-
-## Testing
-
-The following features were tested:
-
-- User registration
-- Duplicate email validation
-- Password hashing
-- User login
-- JWT token generation
-- Protected API access
-- Unauthorized access rejection
-- Dashboard access
-- Logout functionality
+- Protected API routes require a valid token.
+- Environment variables are used for sensitive configuration.
+- `.env` is excluded from Git using `.gitignore`.
 
 ## Author
 
-**YESHA PATEL**
+**Yesha Patel**
 
-GitHub: https://github.com/Yeshapatel2223
+GitHub: [Yeshapatel2223](https://github.com/Yeshapatel2223)
 
----
+## Project
 
-*Developed as part of the MERN Stack Internship – Task 2.*
+**Internship Task 2 – User Authentication System**
+
+Built as part of a full-stack web development internship project.
